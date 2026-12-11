@@ -1,0 +1,7 @@
+cmake_minimum_required(VERSION 3.12)
+project(stream_window_cpp LANGUAGES CXX)
+enable_testing()
+add_executable(aggregator_test cpp/tests/aggregator_test.cpp)
+target_include_directories(aggregator_test PRIVATE cpp/include)
+set_target_properties(aggregator_test PROPERTIES CXX_STANDARD 11 CXX_STANDARD_REQUIRED YES CXX_EXTENSIONS NO)
+add_test(NAME aggregator_test COMMAND aggregator_test)
