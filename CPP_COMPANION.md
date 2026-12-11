@@ -1,0 +1,3 @@
+# C++11 tumbling-window companion
+
+Provides a deterministic batch aggregator using non-negative epoch seconds, finite numeric values and bounded group IDs. It validates the full batch into a staged map and swaps results only on success, so invalid input cannot partially replace caller results. Windows are UTC epoch-aligned integer buckets; input ordering does not affect aggregates. Python remains authoritative for JSONL parsing, timezone-aware ISO-8601 conversion and CLI diagnostics. This is not a live stream processor: no watermarks, late-event correction, persistence, backpressure or distributed state. Build with CMake/CTest. Floating-point sums can vary with event order at precision boundaries.
